@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mobile Agent Dashboard</title>
+  <link rel="icon" type="image/png" href="./favicon/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>IoT Mobile Agent Simulation</h1>
+  <div id="timeline">
+    <span class="step active" id="step-init">Initialized</span>
+    <span class="step" id="step-migrateA">Migrating → System A</span>
+    <span class="step" id="step-collect">Collecting Data</span>
+    <span class="step" id="step-migrateB">Migrating → System B</span>
+    <span class="step" id="step-deliver">Delivering Data</span>
+    <span class="step" id="step-idle">Idle</span>
+  </div>
+  <div class="flow-container" id="flowContainer">
+    <div class="card" id="systemA">
+      <h2>System A (Sensor Node)</h2>
+      <div id="sensorData" class="data-box">
+        <div class="data-row"><span class="label">Temperature:</span> <span class="value" id="sensorTemp">--</span></div>
+        <div class="data-row"><span class="label">Humidity:</span> <span class="value" id="sensorHum">--</span></div>
+        <div class="data-row"><span class="label">Air Quality:</span> <span class="value" id="sensorAQI">--</span></div>
+        <div class="data-row"><span class="label">Location:</span> <span class="value" id="sensorLoc">--</span></div>
+        <div class="data-row"><span class="label">Timestamp:</span> <span class="value" id="sensorTime">--</span></div>
+      </div>
+    </div>
+    <div class="arrow" id="arrow1">→</div>
+    <div class="card" id="agent">
+      <h2>Mobile Agent</h2>
+      <p><strong>ID:</strong> <span id="agentId">EnvAgent01</span></p>
+      <p><strong>Task:</strong> <span id="agentTask">Collect Environmental Data</span></p>
+      <p><strong>Status:</strong> <span id="agentStatus">Idle</span></p>
+      <div id="agentData" class="data-box">
+        <div class="data-row"><span class="label">Temperature:</span> <span class="value" id="agentTemp">--</span></div>
+        <div class="data-row"><span class="label">Humidity:</span> <span class="value" id="agentHum">--</span></div>
+        <div class="data-row"><span class="label">Air Quality:</span> <span class="value" id="agentAQI">--</span></div>
+        <div class="data-row"><span class="label">Location:</span> <span class="value" id="agentLoc">--</span></div>
+        <div class="data-row"><span class="label">Timestamp:</span> <span class="value" id="agentTime">--</span></div>
+      </div>
+    </div>
+    <div class="arrow" id="arrow2">→</div>
+    <div class="card" id="systemB">
+      <h2>System B (Central Server)</h2>
+      <div id="logs" class="data-box">No logs yet</div>
+    </div>
+  </div>
+  <button onclick="runAgent()">Run Mobile Agent</button>
+  <script src="script.js"></script>
+</body>
+</html>
