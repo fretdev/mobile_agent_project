@@ -37,3 +37,7 @@ app.get("/run-agent", async (req,res)=>{
 
 app.get("/logs",(req,res)=>res.json(logs))
 app.listen(port,()=>console.log(`Server running on port ${port}`))
+app.get("/reset", (req,res)=>{
+  logs = []
+  res.send("System B reset")
+})

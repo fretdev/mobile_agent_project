@@ -123,3 +123,17 @@ async function runAgent(){
 }
 updateSensorData()
 loadLogs()
+const resetBtn = document.getElementById("resetBtn")
+
+async function resetSystem() {
+  await fetch("/reset")
+  agentTemp.textContent="--"
+  agentHum.textContent="--"
+  agentAQI.textContent="--"
+  agentLoc.textContent="--"
+  agentTime.textContent="--"
+  logsEl.textContent="No logs yet"
+}
+
+resetBtn.addEventListener("click", resetSystem)
+

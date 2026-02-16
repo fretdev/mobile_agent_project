@@ -102,3 +102,26 @@ button:hover {
   background: #1d4ed8;
 }
 
+#resetBtn {
+  padding: 10px 20px;
+  background: #f59e0b;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#resetBtn:hover {
+  background: #d97706;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+#resetBtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
