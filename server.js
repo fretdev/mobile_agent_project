@@ -5,8 +5,10 @@ app.use(express.static("public"))
 app.use(express.json())
 let logs = []
 let sensorNodes = [
-  { name: "Remote Node A" },
-  { name: "Remote Node B" }
+  { name: "Lagos - Ikeja" },
+  { name: "Osun - Osogbo" },
+  { name: "Ogun - Abeokuta" },
+  { name: "Abuja - FCT" }
 ]
 
 app.get("/sensor", (req,res)=>{
@@ -36,7 +38,11 @@ app.get("/run-agent", async (req,res)=>{
 })
 
 app.get("/logs",(req,res)=>res.json(logs))
-app.listen(port,()=>console.log(`Server running on port ${port}`))
+app.listen(port, () => {
+  console.log(`Server is running at: http://localhost:${port}`);
+  console.log(`Check sensor data: http://localhost:${port}/sensor`);
+  console.log(`Check logs: http://localhost:${port}/logs`);
+});
 app.get("/reset", (req,res)=>{
   logs = []
   res.send("System B reset")
